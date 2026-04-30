@@ -80,12 +80,15 @@ function App() {
 
     main?.addEventListener("mousemove", function (e) {
       const xMove = (e.clientX / window.innerWidth - 0.5) * 40;
+
       gsap.to(".main .text", {
         x: `${xMove * 0.4}%`,
       });
+
       gsap.to(".sky", {
         x: xMove,
       });
+
       gsap.to(".bg", {
         x: xMove * 1.7,
       });
@@ -94,6 +97,7 @@ function App() {
 
   return (
     <>
+      {/* Intro */}
       <div className="svg flex items-center justify-center fixed top-0 left-0 z-[100] w-full h-screen overflow-hidden bg-[#000]">
         <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
           <defs>
@@ -114,8 +118,9 @@ function App() {
               </g>
             </mask>
           </defs>
+
           <image
-            href="./bg.png"
+            href="/bg.png"
             width="100%"
             height="100%"
             preserveAspectRatio="xMidYMid slice"
@@ -125,73 +130,87 @@ function App() {
       </div>
 
       {showContent && (
-        <div className="main w-full rotate-[-10deg] scale-[0.8] origin-center">
+        <div className="main w-full rotate-[-10deg] scale-[1.7]">
           <div className="landing overflow-hidden relative w-full h-screen bg-black">
 
-            <div className="navbar absolute top-0 left-0 z-[10] w-full py-6 md:py-10 px-6 md:px-10">
-              <div className="logo flex gap-5 md:gap-7">
+            {/* Navbar */}
+            <div className="navbar absolute top-0 left-0 z-[10] w-full py-10 px-10">
+              <div className="logo flex gap-7">
                 <div className="lines flex flex-col gap-[5px]">
-                  <div className="line w-12 md:w-15 h-2 bg-white"></div>
-                  <div className="line w-6 md:w-8 h-2 bg-white"></div>
-                  <div className="line w-4 md:w-5 h-2 bg-white"></div>
+                  <div className="line w-15 h-2 bg-white"></div>
+                  <div className="line w-8 h-2 bg-white"></div>
+                  <div className="line w-5 h-2 bg-white"></div>
                 </div>
-                <h3 className="text-2xl md:text-4xl -mt-[8px] text-white">
+
+                <h3
+                  className="text-4xl -mt-[8px] text-white"
+                  style={{ fontFamily: "Pricedown" }}
+                >
                   Rockstar
                 </h3>
               </div>
             </div>
 
+            {/* Images */}
             <div className="imagesdiv relative overflow-hidden w-full h-screen">
-              <img className="absolute sky scale-[1.2] md:scale-[1.5] rotate-[-20deg] top-0 left-0 w-full h-full object-cover" src="./sky.png" />
-              <img className="absolute bg scale-[1.3] md:scale-[1.8] rotate-[-3deg] top-0 left-0 w-full h-full object-cover" src="./bg.png" />
+              <img className="absolute sky scale-[1.5] rotate-[-20deg] top-0 left-0 w-full h-full object-cover" src="/sky.png" />
+              <img className="absolute scale-[1.8] rotate-[-3deg] bg top-0 left-0 w-full h-full object-cover" src="/bg.png" />
 
-              <div className="text text-white flex flex-col gap-3 absolute top-20 left-1/2 -translate-x-1/2 scale-[1] md:scale-[1.4] rotate-[-10deg]">
-                <h1 className="text-[4rem] md:text-[12rem] leading-none -ml-10 md:-ml-40">grand</h1>
-                <h1 className="text-[4rem] md:text-[12rem] leading-none ml-5 md:ml-20">theft</h1>
-                <h1 className="text-[4rem] md:text-[12rem] leading-none -ml-10 md:-ml-40">auto</h1>
+              {/* GTA TEXT */}
+              <div
+                className="text text-white flex flex-col gap-3 absolute top-20 left-1/2 -translate-x-1/2 scale-[1.4] rotate-[-10deg]"
+                style={{ fontFamily: "Pricedown" }}
+              >
+                <h1 className="text-[12rem] leading-none -ml-40">grand</h1>
+                <h1 className="text-[12rem] leading-none ml-20">theft</h1>
+                <h1 className="text-[12rem] leading-none -ml-40">auto</h1>
               </div>
 
-              <img className="absolute character -bottom-[60%] md:-bottom-[150%] left-1/2 -translate-x-1/2 scale-[1.5] md:scale-[3] rotate-[-20deg]" src="./girlbg.png" />
+              <img className="absolute character -bottom-[150%] left-1/2 -translate-x-1/2 scale-[3] rotate-[-20deg]" src="/girlbg.png" />
             </div>
 
-            <div className="btmbar text-white absolute bottom-0 left-0 w-full py-6 md:py-15 px-6 md:px-10 bg-gradient-to-t from-black to-transparent">
-              <div className="flex gap-3 md:gap-4 items-center">
-                <i className="text-2xl md:text-4xl ri-arrow-down-line"></i>
-                <h3 className="text-sm md:text-xl font-sans">Scroll Down</h3>
+            {/* Bottom Bar */}
+            <div className="btmbar text-white absolute bottom-0 left-0 w-full py-15 px-10 bg-gradient-to-t from-black to-transparent">
+              <div className="flex gap-4 items-center">
+                <i className="text-4xl ri-arrow-down-line"></i>
+
+                <h3
+                  className="text-xl"
+                  style={{ fontFamily: "Pricedown" }}
+                >
+                  Scroll Down
+                </h3>
               </div>
 
-              <img className="absolute h-[40px] md:h-[55px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" src="./ps5.png" />
+              <img className="absolute h-[55px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" src="/ps5.png" />
             </div>
-
           </div>
 
+          {/* Second Section */}
           <div className="w-full h-screen flex items-center justify-center bg-black">
-            <div className="cntnr flex flex-col md:flex-row text-white w-full h-[80%] gap-10 px-5 md:px-0">
-
-              <div className="limg relative w-full md:w-1/2 h-[300px] md:h-full">
-                <img className="absolute scale-[1] md:scale-[1.3] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" src="./imag.png" />
+            <div className="cntnr flex text-white w-full h-[80%]">
+              <div className="limg relative w-1/2 h-full">
+                <img className="absolute scale-[1.3] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" src="/imag.png" />
               </div>
 
-              <div className="rg w-full md:w-[30%] py-10 md:py-30">
-                <h1 className="text-4xl md:text-8xl">Still Running,</h1>
-                <h1 className="text-4xl md:text-8xl">Not Hunting</h1>
+              <div className="rg w-[30%] py-30">
+                <h1 style={{ fontFamily: "Pricedown" }} className="text-8xl">Still Running,</h1>
+                <h1 style={{ fontFamily: "Pricedown" }} className="text-8xl">Not Hunting</h1>
 
-                <p className="mt-6 md:mt-10 text-sm md:text-xl font-sans">
+                <p className="mt-10 text-xl font-sans">
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                 </p>
 
-                <p className="mt-3 text-sm md:text-xl font-sans">
+                <p className="mt-3 text-xl font-sans">
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
                 </p>
 
-                <button className="bg-yellow-500 px-6 md:px-10 py-3 md:py-5 text-black mt-6 md:mt-10 text-lg md:text-2xl">
+                <button className="bg-yellow-500 px-10 py-10 text-black mt-10 text-4xl">
                   Download Now
                 </button>
               </div>
-
             </div>
           </div>
-
         </div>
       )}
     </>
